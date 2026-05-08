@@ -1,24 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Login from "./components/Login";
+import Register from "./components/Register";
+import Dashboard from "./components/Dashboard";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+  const [user, setUser] = useState(null);
+  const [showLogin, setShowLogin] = useState(true);
+  const [users, setUsers] = useState([]);
+
+  // Add user (with unique username check)
+  const addUser = (newUser) => {
+    const exists = users.some(u => u.username === newUser.username);
+    if (exists) return false;
+
+    setUsers([...users, newUser]);
+    return true;
+  };
+
+  if (user) return <Dashboard user={user} />;
+
+  return showLogin ? (
+    <Login setUser={setUser} setShowLogin={setShowLogin} users={users} />
+  ) : (
+    <Register setShowLogin={setShowLogin} addUser={addUser} />
   );
 }
 

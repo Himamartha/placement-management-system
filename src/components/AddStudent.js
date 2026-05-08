@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { api } from "../api";
 
 function AddStudent() {
   const [student, setStudent] = useState({
@@ -11,9 +12,34 @@ function AddStudent() {
     certificate: null
   });
 
-  const handleSubmit = () => {
-    console.log(student);
-    alert("Student Added Successfully");
+  const fileToBase64 = (file) =>
+    new Promise((resolve, reject) => {
+      if (!file) {
+        resolve(null);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = reader.result || "";
+        const base64 = String(result).split(",")[1] || "";
+        resolve(base64);
+      };
+      reader.onerror = () => reject(new Error("Failed to read certificate"));
+      reader.readAsDataURL(file);
+    });
+
+  const handleSubmit = async () => {
+    try {
+      const certificateContentBase64 = await fileToBase64(student.certificate);
+      await api.addStudent({
+        ...student,
+        certificateName: student.certificate ? student.certificate.name : null,
+        certificateContentBase64
+      });
+      alert("Student Added Successfully");
+    } catch (error) {
+      alert(error.message);
+    }
   };
 
   return (

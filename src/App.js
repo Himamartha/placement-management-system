@@ -6,23 +6,13 @@ import Dashboard from "./components/Dashboard";
 function App() {
   const [user, setUser] = useState(null);
   const [showLogin, setShowLogin] = useState(true);
-  const [users, setUsers] = useState([]);
-
-  // Add user (with unique username check)
-  const addUser = (newUser) => {
-    const exists = users.some(u => u.username === newUser.username);
-    if (exists) return false;
-
-    setUsers([...users, newUser]);
-    return true;
-  };
 
   if (user) return <Dashboard user={user} />;
 
   return showLogin ? (
-    <Login setUser={setUser} setShowLogin={setShowLogin} users={users} />
+    <Login setUser={setUser} setShowLogin={setShowLogin} />
   ) : (
-    <Register setShowLogin={setShowLogin} addUser={addUser} />
+    <Register setShowLogin={setShowLogin} />
   );
 }
 

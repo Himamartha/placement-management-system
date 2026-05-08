@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { api } from "../api";
 
 function ScheduleForm() {
   const [placement, setPlacement] = useState({
@@ -9,9 +10,13 @@ function ScheduleForm() {
     college: ""
   });
 
-  const handleSubmit = () => {
-    console.log(placement);
-    alert("Placement Scheduled");
+  const handleSubmit = async () => {
+    try {
+      await api.addSchedule(placement);
+      alert("Placement Scheduled");
+    } catch (error) {
+      alert(error.message);
+    }
   };
 
   return (

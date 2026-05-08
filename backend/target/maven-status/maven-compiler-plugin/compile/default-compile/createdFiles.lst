@@ -1,0 +1,7 @@
+com\placement\backend\PlacementBackendApplication.class
+com\placement\backend\model\Company.class
+com\placement\backend\model\Student.class
+com\placement\backend\controller\PlacementController.class
+com\placement\backend\model\PlacementSchedule.class
+com\placement\backend\model\User.class
+com\placement\backend\store\InMemoryStore.class

@@ -1,25 +1,25 @@
 import React, { useState } from "react";
+import { api } from "../api";
 
-function Register({ setShowLogin, addUser }) {
+function Register({ setShowLogin }) {
   const [data, setData] = useState({
     username: "",
     password: "",
     role: "university"
   });
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
     if (!data.username || !data.password) {
       alert("Fill all fields");
       return;
     }
 
-    const success = addUser(data);
-
-    if (success) {
+    try {
+      await api.register(data);
       alert("Registered Successfully");
       setShowLogin(true);
-    } else {
-      alert("Username already exists");
+    } catch (error) {
+      alert(error.message);
     }
   };
 

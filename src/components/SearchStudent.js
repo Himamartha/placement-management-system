@@ -1,26 +1,18 @@
 import React, { useState } from "react";
+import { api } from "../api";
 
 function SearchStudent() {
-  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
+  const [results, setResults] = useState([]);
 
-  const students = [
-    {
-      name: "John",
-      hallticketNo: "HT101",
-      course: "CSE",
-      year: "2025",
-      qualification: "B.Tech",
-      college: "ABC College",
-      certificate: "Certificate.pdf"
+  const handleSearch = async (value) => {
+    try {
+      const students = await api.searchStudents(value);
+      setResults(students);
+    } catch (error) {
+      alert(error.message);
     }
-  ];
-
-  const results = students.filter(
-    s =>
-      s.name.toLowerCase().includes(query.toLowerCase()) ||
-      s.hallticketNo.toLowerCase().includes(query.toLowerCase())
-  );
+  };
 
   return (
     <div className="card">
@@ -28,7 +20,7 @@ function SearchStudent() {
 
       <input
         placeholder="Enter name or hall ticket"
-        onChange={(e)=>setQuery(e.target.value)}
+        onChange={(e)=>handleSearch(e.target.value)}
       />
 
       {results.map((s, i) => (
@@ -52,6 +44,14 @@ function SearchStudent() {
           <p><b>College:</b> {selected.college}</p>
 
           <button className="submit-btn">
+            {selected.certificateName ? `Certificate: ${selected.certificateName}` : "No Certificate"}
+          </button>
+          <button
+            className="submit-btn"
+            style={{ marginLeft: "10px" }}
+            disabled={!selected.certificateName}
+            onClick={() => api.downloadCertificate(selected.hallticketNo, selected.certificateName).catch((e) => alert(e.message))}
+          >
             Download Certificate
           </button>
         </div>

@@ -1,20 +1,18 @@
 import React, { useState } from "react";
+import { api } from "../api";
 
-function Login({ setUser, setShowLogin, users }) {
+function Login({ setUser, setShowLogin }) {
   const [data, setData] = useState({
     username: "",
     password: ""
   });
 
-  const handleLogin = () => {
-    const found = users.find(
-      u => u.username === data.username && u.password === data.password
-    );
-
-    if (found) {
+  const handleLogin = async () => {
+    try {
+      const found = await api.login(data);
       setUser(found);
-    } else {
-      alert("Invalid credentials");
+    } catch (error) {
+      alert(error.message);
     }
   };
 

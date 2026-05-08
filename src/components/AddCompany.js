@@ -1,10 +1,16 @@
 import React, { useState } from "react";
+import { api } from "../api";
 
 function AddCompany() {
   const [company, setCompany] = useState({ name: "", role: "" });
 
-  const handleSubmit = () => {
-    alert("Company Added");
+  const handleSubmit = async () => {
+    try {
+      await api.addCompany(company);
+      alert("Company Added");
+    } catch (error) {
+      alert(error.message);
+    }
   };
 
   return (
